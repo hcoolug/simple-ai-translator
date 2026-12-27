@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <AssemblyName>SimpleAITranslator</AssemblyName>
+    <Product>Simple AI Translator</Product>
+    <ApplicationIcon>Assets\SimpleAITranslator.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <!-- WPF owns startup and reads DPI awareness from the manifest. Only the tray uses WinForms. -->
+    <NoWarn>$(NoWarn);WFO0003</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <Resource Include="Assets\SimpleAITranslator.ico" />
+    <InternalsVisibleTo Include="SimpleAITranslator.Tests" />
+  </ItemGroup>
+</Project>

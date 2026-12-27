@@ -1,0 +1,58 @@
+<Window x:Class="SimpleAITranslator.TranslationWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Style="{StaticResource BaseWindow}" WindowStyle="None" ResizeMode="NoResize"
+        ShowInTaskbar="False" Topmost="True" ShowActivated="False"
+        Background="Transparent" AllowsTransparency="True"
+        Title="Simple AI Translator 번역" Width="400" Height="160" WindowStartupLocation="Manual">
+    <Border x:Name="Card" Margin="10" CornerRadius="12" Background="White"
+            BorderBrush="#AABFBB" BorderThickness="1">
+        <Border.Effect>
+            <DropShadowEffect Direction="270" ShadowDepth="2" BlurRadius="12" Opacity="0.22" Color="#152D29"/>
+        </Border.Effect>
+        <DockPanel>
+            <Border DockPanel.Dock="Top" Height="44" Background="#F0F7F5" CornerRadius="11,11,0,0"
+                    BorderBrush="#DBE9E6" BorderThickness="0,0,0,1" MouseLeftButtonDown="DragHeader">
+                <DockPanel Margin="13,0,7,0">
+                    <Button DockPanel.Dock="Right" Content="&#xE711;" Style="{StaticResource Glyph}" Click="CloseClick"
+                            ToolTip="닫기" AutomationProperties.Name="번역 닫기"/>
+                    <Button DockPanel.Dock="Right" Content="&#xE713;" Style="{StaticResource Glyph}" Click="SettingsClick"
+                            ToolTip="설정" AutomationProperties.Name="설정"/>
+                    <Button x:Name="CopyButton" DockPanel.Dock="Right" Content="&#xE8C8;" Style="{StaticResource Glyph}" Click="CopyClick"
+                            ToolTip="번역문 복사" AutomationProperties.Name="번역문 복사"/>
+                    <Image Source="Assets/SimpleAITranslator.ico" Width="22" Height="22" RenderOptions.BitmapScalingMode="HighQuality"/>
+                    <TextBlock x:Name="Target" Style="{StaticResource Label}" FontSize="13" Margin="8,0,10,0" Foreground="{StaticResource Teal}"/>
+                    <TextBlock x:Name="Model" VerticalAlignment="Center" FontSize="12" TextTrimming="CharacterEllipsis"
+                               Foreground="{StaticResource Subtle}" Margin="0,0,6,0"/>
+                </DockPanel>
+            </Border>
+            <Grid Margin="15,12,12,14" MinHeight="38">
+                <StackPanel x:Name="Busy" VerticalAlignment="Center">
+                    <TextBlock x:Name="BusyLabel" Text="번역 중…" Foreground="{StaticResource Teal}" Margin="0,0,0,9"/>
+                    <ProgressBar IsIndeterminate="True" Height="3" BorderThickness="0" Foreground="{StaticResource Teal}" Background="{StaticResource Pale}"/>
+                </StackPanel>
+                <StackPanel x:Name="Notice" Visibility="Collapsed" VerticalAlignment="Center" Margin="0,2,4,2"
+                            AutomationProperties.LiveSetting="Polite">
+                    <TextBlock x:Name="NoticeTitle" FontWeight="Bold" FontSize="15" TextWrapping="Wrap"/>
+                    <TextBlock x:Name="NoticeText" TextWrapping="Wrap" LineHeight="21" Margin="0,6,0,0" Foreground="{StaticResource Subtle}"/>
+                    <Button x:Name="OpenSettings" Style="{StaticResource Flat}" HorizontalAlignment="Left" Click="SettingsClick" Margin="-4,8,0,0">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="설정 열기"/>
+                            <TextBlock FontFamily="{StaticResource Symbols}" Text="&#xE72A;" Margin="6,3,0,0"/>
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+                <TextBox x:Name="Result" Visibility="Collapsed" TextWrapping="Wrap" IsReadOnly="True" IsReadOnlyCaretVisible="False"
+                         FontSize="16" Foreground="{StaticResource Ink}" SelectionBrush="#40BBA4" SelectionOpacity="0.35"
+                         VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
+                         AutomationProperties.Name="번역문" TextBlock.LineHeight="25" Language="ko-KR">
+                    <TextBox.Template>
+                        <ControlTemplate TargetType="TextBox">
+                            <ScrollViewer x:Name="PART_ContentHost" Background="White" Focusable="False"/>
+                        </ControlTemplate>
+                    </TextBox.Template>
+                </TextBox>
+            </Grid>
+        </DockPanel>
+    </Border>
+</Window>

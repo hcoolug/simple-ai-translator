@@ -1,0 +1,11 @@
+.buildhome/
+**/bin/
+**/obj/
+dist/
+.vs/
+*.user
+*.suo
+*.tmp
+*.pfx
+*.env
+settings.json

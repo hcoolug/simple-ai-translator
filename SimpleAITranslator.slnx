@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/SimpleAITranslator.csproj"/>
+  <Project Path="tests/SimpleAITranslator.Tests.csproj"/>
+</Solution>

@@ -1,0 +1,119 @@
+<Window x:Class="SimpleAITranslator.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Style="{StaticResource BaseWindow}" Background="#F4F7F6"
+        Width="544" Height="600" ResizeMode="NoResize" Title="Simple AI Translator 설정"
+        WindowStartupLocation="CenterScreen" Icon="Assets/SimpleAITranslator.ico">
+    <WindowChrome.WindowChrome>
+        <WindowChrome CaptionHeight="44" ResizeBorderThickness="0" GlassFrameThickness="0" CornerRadius="0" UseAeroCaptionButtons="False"/>
+    </WindowChrome.WindowChrome>
+    <DockPanel>
+        <Border DockPanel.Dock="Top" Background="White" BorderBrush="{StaticResource Line}" BorderThickness="0,0,0,1">
+            <DockPanel Height="46" Margin="18,0,9,0">
+                <Image Source="Assets/SimpleAITranslator.ico" Width="24" Height="24" RenderOptions.BitmapScalingMode="HighQuality"/>
+                <Button DockPanel.Dock="Right" Content="&#xE711;" Style="{StaticResource Glyph}" Click="CancelClick"
+                        WindowChrome.IsHitTestVisibleInChrome="True" ToolTip="닫기" AutomationProperties.Name="닫기"/>
+                <TextBlock Margin="9,0" Text="Simple AI Translator" FontSize="15" Style="{StaticResource Label}"/>
+            </DockPanel>
+        </Border>
+        <Border DockPanel.Dock="Bottom" BorderBrush="{StaticResource Line}" BorderThickness="0,1,0,0" Background="White" Padding="24,15">
+            <DockPanel>
+                <Button x:Name="SaveButton" Content="저장" DockPanel.Dock="Right" Click="SaveClick" IsDefault="True" Width="90"
+                        Style="{StaticResource Primary}" Margin="8,0,0,0"/>
+                <Button DockPanel.Dock="Right" Content="취소" Click="CancelClick" IsCancel="True" Width="78"/>
+                <TextBlock x:Name="Footer" Text="저장하면 트레이에서 계속 실행됩니다." VerticalAlignment="Center"
+                           TextWrapping="Wrap" FontSize="12" Foreground="{StaticResource Subtle}"/>
+            </DockPanel>
+        </Border>
+        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <StackPanel Margin="24,19,24,20">
+                <DockPanel>
+                    <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" VerticalAlignment="Center">
+                        <Border Style="{StaticResource KeyCap}"><TextBlock Text="Ctrl"/></Border>
+                        <TextBlock Text="+" Margin="5,0" VerticalAlignment="Center"/>
+                        <Border Style="{StaticResource KeyCap}"><TextBlock Text="C"/></Border>
+                        <TextBlock Text="+" Margin="5,0" VerticalAlignment="Center"/>
+                        <Border Style="{StaticResource KeyCap}"><TextBlock Text="C"/></Border>
+                    </StackPanel>
+                    <TextBlock Text="번역 설정" FontSize="23" FontWeight="Bold" VerticalAlignment="Center"/>
+                </DockPanel>
+                <TextBlock Text="텍스트를 선택하고 Ctrl을 누른 채 C를 두 번 누르면 Gemini로 번역합니다."
+                           Margin="0,6,0,17" Foreground="{StaticResource Subtle}" TextWrapping="Wrap"/>
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <DockPanel Margin="0,-3,0,6">
+                            <Button DockPanel.Dock="Right" Style="{StaticResource Flat}" Click="KeyLinkClick" FontSize="12"
+                                    ToolTip="Google AI Studio에서 API 키 발급">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="API 키 발급"/>
+                                    <TextBlock Text="&#xE8A7;" FontFamily="{StaticResource Symbols}" Margin="5,2,0,0"/>
+                                </StackPanel>
+                            </Button>
+                            <TextBlock Text="Gemini API 키" Style="{StaticResource Label}" FontSize="14"/>
+                        </DockPanel>
+                        <DockPanel>
+                            <Button x:Name="RefreshButton" Click="RefreshClick" DockPanel.Dock="Right" Margin="8,0,0,0"
+                                    Padding="12,0" Height="38" Background="#E8F6F1" BorderBrush="#C8E5DC" Foreground="{StaticResource Teal}">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock FontFamily="{StaticResource Symbols}" Text="&#xE72C;" Margin="0,2,7,0"/>
+                                    <TextBlock x:Name="RefreshCaption" Text="모델 불러오기"/>
+                                </StackPanel>
+                            </Button>
+                            <Grid>
+                                <PasswordBox x:Name="KeyInput" AutomationProperties.Name="Gemini API 키" PasswordChanged="KeyChanged"/>
+                                <TextBlock x:Name="KeyHint" Text="API 키를 붙여넣으세요" Margin="12,0" VerticalAlignment="Center"
+                                           IsHitTestVisible="False" Foreground="#6E8083"/>
+                            </Grid>
+                        </DockPanel>
+                        <TextBlock x:Name="Status" FontSize="12" Foreground="{StaticResource Subtle}"
+                                   Margin="0,7,0,0" MinHeight="18" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"/>
+                        <Grid Margin="0,14,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="14"/>
+                                <ColumnDefinition Width="130"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel>
+                                <TextBlock Text="기본 모델" Style="{StaticResource Label}" Margin="0,0,0,7"/>
+                                <ComboBox x:Name="ModelInput" Tag="모델을 불러오세요" IsEnabled="False" TextSearch.TextPath="Id"
+                                          SelectionChanged="ModelChanged" AutomationProperties.Name="기본 모델">
+                                    <ComboBox.ItemTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="{Binding Id}" ToolTip="{Binding DisplayName}" TextTrimming="CharacterEllipsis"/>
+                                        </DataTemplate>
+                                    </ComboBox.ItemTemplate>
+                                </ComboBox>
+                            </StackPanel>
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="추론 강도" Style="{StaticResource Label}" Margin="0,0,0,7"/>
+                                <ComboBox x:Name="EffortInput" DisplayMemberPath="Label" SelectedValuePath="Value" Tag="자동"
+                                          AutomationProperties.Name="추론 강도" IsEnabled="False"/>
+                            </StackPanel>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource Card}" Margin="0,14,0,0">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition/>
+                            <ColumnDefinition Width="14"/>
+                            <ColumnDefinition/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel>
+                            <TextBlock Text="번역 언어" Style="{StaticResource Label}" Margin="0,0,0,7"/>
+                            <ComboBox x:Name="LanguageInput" AutomationProperties.Name="번역 언어"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="팝업 닫기" Style="{StaticResource Label}" Margin="0,0,0,7"/>
+                            <ComboBox x:Name="CloseInput" AutomationProperties.Name="팝업 닫기" DisplayMemberPath="Label" SelectedValuePath="Value"/>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+                <DockPanel Margin="3,15,3,0" TextElement.Foreground="{StaticResource Subtle}">
+                    <TextBlock Text="&#xE72E;" FontFamily="{StaticResource Symbols}" FontSize="13" Margin="0,3,8,0"/>
+                    <TextBlock Text="API 키는 Windows 계정으로 암호화해 이 PC에만 저장합니다." TextWrapping="Wrap" FontSize="12"/>
+                </DockPanel>
+            </StackPanel>
+        </ScrollViewer>
+    </DockPanel>
+</Window>
